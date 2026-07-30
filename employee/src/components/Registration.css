@@ -1,0 +1,284 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+.registration-page{
+    width:100%;
+    min-height:100vh;
+    background:#f2f2f2;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px 20px;
+}
+
+.registration-box{
+    width:100%;
+    max-width:1200px;
+    background:#0f7d74;
+    border:3px solid #6fb2a5;
+    display:flex;
+    justify-content:space-between;
+    padding:25px;
+}
+
+.left-section{
+    width:70%;
+}
+
+fieldset{
+    border:2px solid #9bc97f;
+    padding:20px;
+}
+
+legend{
+    color:#d8d96c;
+    font-size:25px;
+    font-weight:bold;
+    padding:0 10px;
+}
+
+.row{
+    display:flex;
+    align-items:center;
+    margin:22px 0;
+}
+
+label{
+    width:190px;
+    color:#ffffff;
+    font-size:18px;
+    font-weight:400;
+}
+
+.date-label{
+    width:90px;
+    margin-left:40px;
+}
+
+.small-input{
+    width:170px;
+    height:48px;
+    font-size:16px;
+    padding:8px;
+}
+
+.medium-input{
+    width:280px;
+    height:48px;
+    font-size:18px;
+    padding:8px;
+}
+
+.large-input{
+    width:650px;
+    height:48px;
+    font-size:18px;
+    padding:8px;
+}
+
+select{
+    cursor:pointer;
+}
+
+.right-section{
+    width:220px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.right-section h4{
+    color:#ffffff;
+    font-size:18px;
+    margin-bottom:15px;
+    text-align:center;
+}
+
+.search-input{
+    width:180px;
+    height:48px;
+    margin-bottom:18px;
+    font-size:18px;
+    padding:8px;
+}
+
+.btn{
+    width:180px;
+    height:60px;
+    margin:12px 0;
+    border:none;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.search{
+    background:#f2df58;
+    color:#000;
+}
+
+.register{
+    background:#18e600;
+    color:#000;
+}
+
+.update{
+    background:#7ef4f5;
+    color:#000;
+}
+
+.reset{
+    background:#ffd84d;
+    color:#000;
+}
+
+.close{
+    background:#ff1c1c;
+    color:#000;
+}
+
+/* ===========================
+   Tablet (992px and below)
+=========================== */
+@media (max-width:992px){
+
+    .registration-box{
+        flex-direction:column;
+        gap:30px;
+    }
+
+    .left-section,
+    .right-section{
+        width:100%;
+    }
+
+    .right-section{
+        align-items:stretch;
+    }
+
+    .btn,
+    .search-input{
+        width:100%;
+    }
+
+    .row{
+        flex-wrap:wrap;
+        gap:10px;
+    }
+
+    label{
+        width:100%;
+    }
+
+    .date-label{
+        width:100%;
+        margin-left:0;
+        margin-top:10px;
+    }
+
+    .small-input,
+    .medium-input,
+    .large-input{
+        width:100%;
+    }
+}
+
+
+/* ===========================
+   Mobile (768px and below)
+=========================== */
+@media (max-width:768px){
+
+    .registration-page{
+        padding:15px;
+    }
+
+    .registration-box{
+        padding:15px;
+    }
+
+    fieldset{
+        padding:15px;
+    }
+
+    legend{
+        font-size:22px;
+    }
+
+    .row{
+        display:block;
+        margin:18px 0;
+    }
+
+    label{
+        display:block;
+        margin-bottom:8px;
+        font-size:16px;
+    }
+
+    .small-input,
+    .medium-input,
+    .large-input,
+    .search-input{
+        width:100%;
+        height:45px;
+        font-size:16px;
+    }
+
+    .btn{
+        width:100%;
+        height:48px;
+        font-size:16px;
+        margin:10px 0;
+    }
+
+    .right-section h4{
+        font-size:18px;
+    }
+
+}
+
+
+/* ===========================
+   Small Mobile (480px)
+=========================== */
+@media (max-width:480px){
+
+    .registration-page{
+        padding:10px;
+    }
+
+    .registration-box{
+        padding:10px;
+    }
+
+    fieldset{
+        padding:10px;
+    }
+
+    legend{
+        font-size:18px;
+    }
+
+    label{
+        font-size:15px;
+    }
+
+    .small-input,
+    .medium-input,
+    .large-input,
+    .search-input{
+        height:42px;
+        font-size:15px;
+    }
+
+    .btn{
+        height:45px;
+        font-size:15px;
+    }
+
+}
