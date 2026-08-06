@@ -1,17 +1,31 @@
 import axios from "axios";
 
-const REST_API_BASE_URL = 'http://localhost:8080/employee/registration';
+const BASE_URL = "http://10.167.7.154:8080/employee";
 
-export const register =(employee)=>axios.post(REST_API_BASE_URL,employee);
+export const register = (employee) => {
+  return axios.post(`${BASE_URL}/registration`, employee);
+};
 
-export const login=(employee)=>axios.post(REST_API_BASE_URL,employee);
+export const login = (credentials) => {
+  return axios.post(`${BASE_URL}/login`, credentials);
+};
 
-export const listEmployees =()=>axios.get(REST_API_BASE_URL);
+export const insertEmployee = (employee) => {
+  return axios.post(`${BASE_URL}/insertEmployee`, employee);
+};
 
-export const insetEmployee =(employee) =>axios.post(REST_API_BASE_URL,employee);
+export const updateEmployee = (employee) => {
+  return axios.put(`${BASE_URL}/updateEmployee`, employee);
+};
 
-export const getEmployee =(employee) =>axios.get(REST_API_BASE_URL +'/'+empId);
+export const deleteEmployee = (empId) => {
+  return axios.delete(`${BASE_URL}/deleteEmployee/${empId}`);
+};
 
-export const updateEmployee =(employee)=>axios.put(REST_API_BASE_URL+'/'+empId,employee);
+export const getEmployee = (empId) => {
+  return axios.get(`${BASE_URL}/getEmployeeById/${empId}`);
+};
 
-export const deleteEmployee =(employee)=>axios.delete(REST_API_BASE_URL+'/'+empId,employee);
+export const listEmployees = () => {
+  return axios.get(`${BASE_URL}/getAllEmployee`);
+};

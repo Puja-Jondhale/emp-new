@@ -2,90 +2,114 @@ import React, { useState } from "react";
 import "./LoginRegistration.css";
 import { FaFacebookF, FaTwitter } from "react-icons/fa";
 import { FcGoogle } from "react-icons/fc";
+import { login as loginApi, register as registerApi,} from "../services/EmployeeServices";
 
 const LoginRegistration = ({ onRegisterSuccess }) => {
   const [login, setLogin] = useState(true);
 
-  // Form Data
-  const [userId, setUserId] = useState("");
+  const [userName, setUserName] = useState("");
   const [emailId, setEmailId] = useState("");
+  const [mobilenumber, setMobilenumber] = useState("");
   const [password, setPassword] = useState("");
 
-  // Saved Registration Data
-  const [registeredUser, setRegisteredUser] = useState(null);
-
-  // Errors
   const [errors, setErrors] = useState({});
 
-  const handleSubmit = () => {
-    let newErrors = {};
+    const handleSubmit = async () => {
+  let newErrors = {};
 
-    if (login) {
-      // Login Validation
-      if (!userId) {
-        newErrors.userId = "Required";
-      }
-
-      if (!password) {
-        newErrors.password = "Required";
-      }
-
-      if (Object.keys(newErrors).length > 0) {
-        setErrors(newErrors);
-        return;
-      }
-
-      if (
-        registeredUser &&
-        registeredUser.userId === userId &&
-        registeredUser.password === password
-      ) {
-        alert("Login Successfully");
-        onRegisterSuccess();
-      } else {
-        setErrors({
-          userId: "Invalid User Id",
-          password: "Invalid Password",
-        });
-      }
-    } else {
-      // Register Validation
-
-      if (!userId) {
-        newErrors.userId = "Required";
-      }
-
-      if (!emailId) {
-        newErrors.emailId = "Required";
-      }
-
-      if (!password) {
-        newErrors.password = "Required";
-      }
-
-      if (Object.keys(newErrors).length > 0) {
-        setErrors(newErrors);
-        return;
-      }
-
-      setRegisteredUser({
-        userId,
-        emailId,
-        password,
-      });
-
-      alert("Register Successfully");
-
-      // Clear Form
-      setUserId("");
-      setEmailId("");
-      setPassword("");
-      setErrors({});
-
-      // Switch to Login
-      setLogin(true);
+  if (login) {
+    // Login Validation
+    if (!userName.trim()) {
+      newErrors.userName = "User Name is required";
     }
-  };
+
+    if (!password.trim()) {
+      newErrors.password = "Password is required";
+    }
+
+    if (Object.keys(newErrors).length > 0) {
+      setErrors(newErrors);
+      return;
+    }
+
+    try {
+      const credentials = {
+        userName,
+        password,
+      };
+
+      const response = await loginApi(credentials);
+
+      if (response.status === 200) {
+        alert("Login Successfully");
+        onRegisterSuccess(response.data);
+      }
+    } catch (error) {
+      console.error(error);
+
+      setErrors({
+        userName: "Invalid User Name or Password",
+      });
+    }
+
+  } else {
+    // Register Validation
+    if (!userName.trim()) {
+      newErrors.userName = "User Name is required";
+    }
+
+    if (!emailId.trim()) {
+      newErrors.emailId = "Email Id is required";
+    }
+
+    if (!mobilenumber.trim()) {
+      newErrors.mobilenumber = "Mobile Number is required";
+    } else if (!/^[0-9]{10}$/.test(mobilenumber)) {
+      newErrors.mobilenumber = "Enter valid Mobile Number";
+    }
+
+    if (!password.trim()) {
+      newErrors.password = "Password is required";
+    }
+
+    if (Object.keys(newErrors).length > 0) {
+      setErrors(newErrors);
+      return;
+    }
+
+    try {
+      const employee = {
+        userName,
+        emailId,
+        mobilenumber,
+        password,
+      };
+
+      const response = await registerApi(employee);
+
+      if (response.status === 200 || response.status === 201) {
+        alert("Register Successfully");
+
+        setUserName("");
+        setEmailId("");
+        setMobilenumber("");
+        setPassword("");
+        setErrors({});
+
+        // Switch to Login page
+        setLogin(true);
+      }
+    } catch (error) {
+      console.error(error);
+
+      if (error.response) {
+        alert(error.response.data);
+      } else {
+        alert("Registration Failed");
+      }
+    }
+  }
+};
 
   return (
     <div className="loginPage">
@@ -127,43 +151,61 @@ const LoginRegistration = ({ onRegisterSuccess }) => {
         </div>
 
         <div className="formBox">
-          {/* USER ID */}
           <div className="inputGroup">
             <div className="labelRow">
-              <label>User Id</label>
-              <span className="errorText">{errors.userId}</span>
+              <label>User Name</label>
+              <span className="errorText">{errors.userName}</span>
             </div>
 
             <input
               type="text"
-              value={userId}
+              value={userName}
               onChange={(e) => {
-                setUserId(e.target.value);
-                setErrors({ ...errors, userId: "" });
+                setUserName(e.target.value);
+                setErrors({ ...errors, userName: "" });
               }}
             />
           </div>
 
-          {/* EMAIL */}
           {!login && (
-            <div className="inputGroup">
-              <div className="labelRow">
-                <label>Email Id</label>
-                <span className="errorText">{errors.emailId}</span>
+            <>
+              <div className="inputGroup">
+                <div className="labelRow">
+                  <label>Email Id</label>
+                  <span className="errorText">{errors.emailId}</span>
+                </div>
+
+                <input
+                  type="email"
+                  value={emailId}
+                  onChange={(e) => {
+                    setEmailId(e.target.value);
+                    setErrors({ ...errors, emailId: "" });
+                  }}
+                />
               </div>
 
-              <input
-                type="email"
-                value={emailId}
-                onChange={(e) => {
-                  setEmailId(e.target.value);
-                  setErrors({ ...errors, emailId: "" });
-                }}
-              />
-            </div>
+              <div className="inputGroup">
+                <div className="labelRow">
+                  <label>Mobile Number</label>
+                  <span className="errorText">{errors.mobilenumber}</span>
+                </div>
+
+                <input
+                  type="text"
+                  value={mobilenumber}
+                  onChange={(e) => {
+                    setMobilenumber(e.target.value);
+                    setErrors({
+                      ...errors,
+                      mobilenumber: "",
+                    });
+                  }}
+                />
+              </div>
+            </>
           )}
 
-          {/* PASSWORD */}
           <div className="inputGroup">
             <div className="labelRow">
               <label>Password</label>
